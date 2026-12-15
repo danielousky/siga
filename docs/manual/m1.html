@@ -388,7 +388,7 @@
     h3 { break-after: avoid; }
 
     figure, .ojo, .truco, .tabla-envuelta, ol.pasos, .ruta { break-inside: avoid; }
-    figure img { border-color: #bbb; }
+    figure img { border-color: #bbb; max-height: 760px; object-fit: contain; }
     .quien { break-after: avoid; }
 
     /* La dirección de un enlace no se puede tocar en papel: se escribe. */
@@ -396,7 +396,7 @@
     a[href^="#"]::after { content: none; }
   }
 
-  @media (max-width: 900px) {
+  @media screen and (max-width: 900px) {
     nav.indice {
       position: static;
       width: auto;
@@ -407,6 +407,36 @@
     }
     main { margin-left: 0; padding: 0 24px 80px; }
     header.portada { padding-top: 34px; }
+  }
+
+  .horarios-moviles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .horarios-moviles figure { margin: 0; }
+  @media screen and (max-width: 650px) {
+    .horarios-moviles { grid-template-columns: 1fr; justify-items: center; }
+    .horarios-moviles figure { max-width: 300px; }
+  }
+  @media print {
+    nav.indice { padding: 0; line-height: 1.26; }
+    nav.indice ol { margin: 0 0 9px; break-inside: avoid; }
+    nav.indice .parte-horarios { break-before: column; }
+    nav.indice .parte { margin: 10px 0 4px; }
+    nav.indice a { padding: 2px 0 2px 10px; font-size: 10pt; }
+    .manual-horarios h2 { break-before: page; margin: 0 0 4px; padding-top: 8px; }
+    .manual-horarios h3 { margin-top: 15px; font-size: 14pt; }
+    .manual-horarios p, .manual-horarios li { max-width: none; }
+    .manual-horarios figure { margin: 10px 0 14px; }
+    .manual-horarios figure img { width: auto; max-width: 100%; max-height: 400px; margin: auto; }
+    .manual-horarios figcaption { margin-top: 5px; font-size: 9pt; }
+    .manual-horarios ol.pasos { margin: 9px 0; }
+    .manual-horarios ol.pasos li { padding-bottom: 7px; }
+    .manual-horarios .horarios-moviles { margin: 7px 0; break-inside: avoid; }
+    .horarios-moviles figure img { max-height: 345px; }
+    .ejemplo-cruce figure img { max-height: 290px; }
   }
 </style>
 
@@ -448,40 +478,51 @@
     <li><a href="#promover">17 · Promover</a></li>
   </ol>
 
+  <div class="parte parte-horarios">Horarios de clase</div>
+  <ol>
+    <li><a href="#horarios">18 · La semana de una sección</a></li>
+    <li><a href="#horarios-horas">19 · Timbre y carga semanal</a></li>
+    <li><a href="#horarios-armar">20 · Ubicar y mover clases</a></li>
+    <li><a href="#horarios-cruces">21 · Resolver un cruce</a></li>
+    <li><a href="#horarios-consultar">22 · Comparar horarios</a></li>
+    <li><a href="#horarios-publicar">23 · Publicar e imprimir</a></li>
+    <li><a href="#horarios-telefono">24 · El horario en el teléfono</a></li>
+  </ol>
+
   <div class="parte">El profesor</div>
   <ol>
-    <li><a href="#profe-panel">18 · Su panel</a></li>
-    <li><a href="#asistencia">19 · Asistencia</a></li>
-    <li><a href="#planificar">20 · Planificar</a></li>
-    <li><a href="#competencias">21 · Competencias e indicadores</a></li>
-    <li><a href="#libreta">22 · La libreta</a></li>
-    <li><a href="#planilla">23 · Cargar notas</a></li>
-    <li><a href="#inicial">24 · Educación Inicial</a></li>
-    <li><a href="#informes">25 · Informes descriptivos</a></li>
-    <li><a href="#ficha-profe">26 · La ficha del alumno</a></li>
-    <li><a href="#quien-no-cargo">27 · Quién no cargó</a></li>
+    <li><a href="#profe-panel">25 · Su panel</a></li>
+    <li><a href="#asistencia">26 · Asistencia</a></li>
+    <li><a href="#planificar">27 · Planificar</a></li>
+    <li><a href="#competencias">28 · Competencias e indicadores</a></li>
+    <li><a href="#libreta">29 · La libreta</a></li>
+    <li><a href="#planilla">30 · Cargar notas</a></li>
+    <li><a href="#inicial">31 · Educación Inicial</a></li>
+    <li><a href="#informes">32 · Informes descriptivos</a></li>
+    <li><a href="#ficha-profe">33 · La ficha del alumno</a></li>
+    <li><a href="#quien-no-cargo">34 · Quién no cargó</a></li>
   </ol>
 
   <div class="parte">Documentos</div>
   <ol>
-    <li><a href="#boletines">28 · Boletines</a></li>
-    <li><a href="#constancias">29 · Constancias</a></li>
-    <li><a href="#papeles">30 · Los del ministerio</a></li>
-    <li><a href="#listas">31 · Listas en Excel</a></li>
-    <li><a href="#rubrica">32 · La rúbrica</a></li>
+    <li><a href="#boletines">35 · Boletines</a></li>
+    <li><a href="#constancias">36 · Constancias</a></li>
+    <li><a href="#papeles">37 · Los del ministerio</a></li>
+    <li><a href="#listas">38 · Listas en Excel</a></li>
+    <li><a href="#rubrica">39 · La rúbrica</a></li>
   </ol>
 
   <div class="parte">La familia</div>
   <ol>
-    <li><a href="#familia">33 · Portal del representante</a></li>
-    <li><a href="#portal-alumno">34 · Portal del alumno</a></li>
+    <li><a href="#familia">40 · Portal del representante</a></li>
+    <li><a href="#portal-alumno">41 · Portal del alumno</a></li>
   </ol>
 
   <div class="parte">Día a día</div>
   <ol>
-    <li><a href="#buscar">35 · Buscar</a></li>
-    <li><a href="#auditoria">36 · La auditoría</a></li>
-    <li><a href="#cuenta">37 · Su cuenta</a></li>
+    <li><a href="#buscar">42 · Buscar</a></li>
+    <li><a href="#auditoria">43 · La auditoría</a></li>
+    <li><a href="#cuenta">44 · Su cuenta</a></li>
   </ol>
 
   <div class="parte">Para cerrar</div>
@@ -496,8 +537,8 @@
 <header class="portada">
   <h1>Manual de SIGA</h1>
   <p class="entradilla">
-    Todo lo que hace el sistema, en orden y con pantallas: desde crear la cuenta
-    del colegio hasta imprimir el papel que la familia se lleva.
+    Aprenda a registrar el colegio, organizar la matrícula, <a href="#horarios">armar los horarios</a>,
+    evaluar a los alumnos y entregar los boletines a las familias.
   </p>
   <p style="font-size:14.5px;color:var(--tinta-3);max-width:62ch">
     Está escrito para leerse de arriba abajo la primera vez, y para buscar por
@@ -510,9 +551,8 @@
 <h2 id="que-es"><span class="numero">Antes de empezar</span>Qué es SIGA</h2>
 
 <p>
-  SIGA es el sistema donde el colegio lleva sus alumnos, sus notas y sus papeles.
-  Sustituye al Word, al cuaderno y a la carpeta de constancias: lo que el
-  profesor carga desde su teléfono el lunes, lo ve la mamá el lunes.
+  SIGA es una plataforma de gestión escolar. El colegio organiza en ella el año
+  académico y cada persona consulta la información que le corresponde según su función.
 </p>
 
 {{IMG:portada}}
@@ -522,10 +562,10 @@
 <table>
   <thead><tr><th>Quién entra</th><th>Qué hace</th></tr></thead>
   <tbody>
-    <tr><td><strong>La dirección</strong></td><td>Arma el colegio, carga la gente, emite los documentos.</td></tr>
-    <tr><td><strong>El profesor</strong></td><td>Pasa lista, planifica sus evaluaciones y carga sus notas.</td></tr>
-    <tr><td><strong>El representante</strong></td><td>Ve las notas y la asistencia de su representado.</td></tr>
-    <tr><td><strong>El alumno</strong></td><td>Ve las suyas, si el colegio le dio correo.</td></tr>
+    <tr><td><strong>La dirección</strong></td><td>Organiza las secciones, publica los horarios y emite documentos.</td></tr>
+    <tr><td><strong>El profesor</strong></td><td>Consulta su horario, pasa lista, planifica y califica.</td></tr>
+    <tr><td><strong>El representante</strong></td><td>Consulta el horario, las notas y la asistencia de cada hijo.</td></tr>
+    <tr><td><strong>El alumno</strong></td><td>Consulta su horario y sus resultados con su propia cuenta.</td></tr>
   </tbody>
 </table>
 </div>

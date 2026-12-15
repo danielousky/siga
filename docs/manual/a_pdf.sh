@@ -3,7 +3,7 @@
 # hay una segunda versión que mantener: los estilos de `@media print` de m1.html
 # son los que deciden cómo se ve.
 #
-# ⚠️ El HTML lleva las 53 capturas en base64 (3,5 MB) y Chrome tarda; --timeout
+# ⚠️ El HTML lleva las capturas en base64 y Chrome tarda; --timeout
 # le da margen. Sin --no-pdf-header-footer sale con la URL del archivo
 # impresa en cada hoja, que en un file:// es una ruta absoluta larguísima.
 set -e
