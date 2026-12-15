@@ -1,22 +1,22 @@
 # El manual de SIGA
 
-El documento que se le entrega a un colegio: las 36 funciones del sistema, en
-orden, con una captura de pantalla por cada una. Vive publicado como artifact.
+El documento que se le entrega a un colegio: los pasos de cada tarea con
+capturas de la aplicación. Vive publicado como artifact.
 
 ```
    capturar.rb ──► png/  ──► optimizar.sh ──► opt/  ──► armar.py ──► a_pdf.sh
-   53 pantallas    ~45 MB    sips a JPEG      2,7 MB       │         PDF 72 pág.
+   capturas locales          sips a JPEG                   │         PDF
                                                            │
                        ┌───────────────────────────────────┴──────────┐
                        ▼                                              ▼
-        manual_de_siga.html  3,5 MB                 docs/manual/publicado/
+        manual_de_siga.html                        docs/manual/publicado/
         capturas en base64                          public/manual/capturas/
         → el artifact y el PDF                      → /manual en el servidor
 ```
 
 ## Dos versiones del mismo texto, y por qué
 
-⚠️ **La del servidor NO lleva las imágenes adentro.** En base64 son 3,5 MB que
+⚠️ **La del servidor NO lleva las imágenes adentro.** En base64 son varios MB que
 hay que bajar ENTEROS antes de ver la primera línea — y el lector típico es un
 colegio con conexión mala. Sueltas, el texto aparece de una y las capturas van
 llegando con `loading="lazy"`, que en el archivo de una pieza no hace nada.
@@ -34,7 +34,7 @@ y `<main>`, y `m4` los cierra. Se concatenan en ese orden.
 Dentro del texto, cada captura es un marcador `{{IMG:nombre}}` con su
 `<figcaption>` en la línea siguiente. `armar.py` los cambia por un `<figure>`
 con la imagen en base64. ⚠️ **El marcador es a propósito**: el HTML final pesa
-3 MB y editarlo a mano —o pasarlo por el contexto de un modelo— no es viable.
+varios MB y editarlo a mano —o pasarlo por el contexto de un modelo— no es viable.
 Se edita el fragmento; el ensamblado es de un comando.
 
 ## Rehacerlo
@@ -58,10 +58,14 @@ existe (**FALTAN**) y un `<figcaption>` que quedó fuera de su `<figure>`
 (**pies sueltos**) — un pie suelto no es HTML válido y el estilo cuelga de
 `figure img`, así que se vería sin borde y sin ancho.
 
-⚠️ **Ni las capturas ni lo generado están versionados** (`png/`, `opt/`, el HTML
-y el PDF están ignorados): son
-2,7 MB que se regeneran de los seeds en cuatro minutos, y quedarían viejos en
-cuanto cambie una pantalla.
+**Los archivos de entrega sí están en Git.** Se versionan `publicado/` y
+`public/manual/capturas/`. Los PNG, `opt/` y los archivos de una pieza son locales.
+Para corregir texto desde un clon limpio bastan los dos últimos comandos.
+El ensamblador prefiere cada JPEG de `opt/` y, si falta, utiliza el publicado.
+Las diez vistas `horario_*.jpg` proceden de las capturas de la muestra de SIGA
+en `DOCs/Videos/Recursos/Horarios/capturas/`. La captura automática general
+no las vuelve a crear. Para renovarlas, use las imágenes nuevas con esos
+nombres en `opt/` y vuelva a generar ambas ediciones.
 
 ⚠️ **`capturar.rb` registra un colegio de cero y lo borra al terminar.** La
 puesta en marcha solo se ve en un colegio que todavía no acabó de armarse, y los

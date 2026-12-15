@@ -1,6 +1,6 @@
 # El manual de SIGA, público y compartible.
 #
-#     /manual        las 37 funciones con sus capturas
+#     /manual        la guía del colegio con sus capturas
 #     /manual.pdf    lo mismo, para imprimir o mandar por WhatsApp
 #
 # ## ⚠️ Por qué NO son dos archivos en `public/`
@@ -15,14 +15,14 @@
 # corrección llegue el mismo día.
 #
 # ⚠️ Las CAPTURAS sí viven en `public/manual/capturas/` y se sirven estáticas:
-# son las mismas cuarenta y nueve imágenes, no cambian de contenido sin cambiar
-# de manual, y así 2,7 MB no pasan por Ruby.
+# son imágenes del manual que no cambian de contenido sin cambiar
+# de manual, y así no pasan por Ruby.
 #
 # ## ⚠️ Y por qué el HTML no lleva las imágenes adentro
 #
 # La versión de una pieza —la que se publica como artifact y la que imprime el
-# PDF— las lleva en base64 y pesa 3,5 MB. En un colegio con conexión mala eso
-# son 3,5 MB que hay que bajar ENTEROS antes de ver la primera línea. Servido
+# PDF— las lleva en base64. En un colegio con conexión lenta eso implica
+# descargar varios MB antes de ver la primera línea. Servido
 # aparte, el texto aparece de una y las capturas van llegando con `lazy`.
 class ManualController < ApplicationController
   skip_before_action :authenticate_user!

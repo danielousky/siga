@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Manual de SIGA: las 37 funciones del sistema, en orden y con pantallas, desde crear la cuenta del colegio hasta imprimir el papel que la familia se lleva.">
+<meta name="description" content="Manual de SIGA: registro, matrícula, horarios de clase, asistencia, evaluaciones y boletines, paso a paso con capturas.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -397,7 +397,7 @@
     h3 { break-after: avoid; }
 
     figure, .ojo, .truco, .tabla-envuelta, ol.pasos, .ruta { break-inside: avoid; }
-    figure img { border-color: #bbb; }
+    figure img { border-color: #bbb; max-height: 760px; object-fit: contain; }
     .quien { break-after: avoid; }
 
     /* La dirección de un enlace no se puede tocar en papel: se escribe. */
@@ -405,7 +405,7 @@
     a[href^="#"]::after { content: none; }
   }
 
-  @media (max-width: 900px) {
+  @media screen and (max-width: 900px) {
     nav.indice {
       position: static;
       width: auto;
@@ -416,6 +416,36 @@
     }
     main { margin-left: 0; padding: 0 24px 80px; }
     header.portada { padding-top: 34px; }
+  }
+
+  .horarios-moviles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+  }
+  .horarios-moviles figure { margin: 0; }
+  @media screen and (max-width: 650px) {
+    .horarios-moviles { grid-template-columns: 1fr; justify-items: center; }
+    .horarios-moviles figure { max-width: 300px; }
+  }
+  @media print {
+    nav.indice { padding: 0; line-height: 1.26; }
+    nav.indice ol { margin: 0 0 9px; break-inside: avoid; }
+    nav.indice .parte-horarios { break-before: column; }
+    nav.indice .parte { margin: 10px 0 4px; }
+    nav.indice a { padding: 2px 0 2px 10px; font-size: 10pt; }
+    .manual-horarios h2 { break-before: page; margin: 0 0 4px; padding-top: 8px; }
+    .manual-horarios h3 { margin-top: 15px; font-size: 14pt; }
+    .manual-horarios p, .manual-horarios li { max-width: none; }
+    .manual-horarios figure { margin: 10px 0 14px; }
+    .manual-horarios figure img { width: auto; max-width: 100%; max-height: 400px; margin: auto; }
+    .manual-horarios figcaption { margin-top: 5px; font-size: 9pt; }
+    .manual-horarios ol.pasos { margin: 9px 0; }
+    .manual-horarios ol.pasos li { padding-bottom: 7px; }
+    .manual-horarios .horarios-moviles { margin: 7px 0; break-inside: avoid; }
+    .horarios-moviles figure img { max-height: 345px; }
+    .ejemplo-cruce figure img { max-height: 290px; }
   }
 </style>
 
@@ -457,40 +487,51 @@
     <li><a href="#promover">17 · Promover</a></li>
   </ol>
 
+  <div class="parte parte-horarios">Horarios de clase</div>
+  <ol>
+    <li><a href="#horarios">18 · La semana de una sección</a></li>
+    <li><a href="#horarios-horas">19 · Timbre y carga semanal</a></li>
+    <li><a href="#horarios-armar">20 · Ubicar y mover clases</a></li>
+    <li><a href="#horarios-cruces">21 · Resolver un cruce</a></li>
+    <li><a href="#horarios-consultar">22 · Comparar horarios</a></li>
+    <li><a href="#horarios-publicar">23 · Publicar e imprimir</a></li>
+    <li><a href="#horarios-telefono">24 · El horario en el teléfono</a></li>
+  </ol>
+
   <div class="parte">El profesor</div>
   <ol>
-    <li><a href="#profe-panel">18 · Su panel</a></li>
-    <li><a href="#asistencia">19 · Asistencia</a></li>
-    <li><a href="#planificar">20 · Planificar</a></li>
-    <li><a href="#competencias">21 · Competencias e indicadores</a></li>
-    <li><a href="#libreta">22 · La libreta</a></li>
-    <li><a href="#planilla">23 · Cargar notas</a></li>
-    <li><a href="#inicial">24 · Educación Inicial</a></li>
-    <li><a href="#informes">25 · Informes descriptivos</a></li>
-    <li><a href="#ficha-profe">26 · La ficha del alumno</a></li>
-    <li><a href="#quien-no-cargo">27 · Quién no cargó</a></li>
+    <li><a href="#profe-panel">25 · Su panel</a></li>
+    <li><a href="#asistencia">26 · Asistencia</a></li>
+    <li><a href="#planificar">27 · Planificar</a></li>
+    <li><a href="#competencias">28 · Competencias e indicadores</a></li>
+    <li><a href="#libreta">29 · La libreta</a></li>
+    <li><a href="#planilla">30 · Cargar notas</a></li>
+    <li><a href="#inicial">31 · Educación Inicial</a></li>
+    <li><a href="#informes">32 · Informes descriptivos</a></li>
+    <li><a href="#ficha-profe">33 · La ficha del alumno</a></li>
+    <li><a href="#quien-no-cargo">34 · Quién no cargó</a></li>
   </ol>
 
   <div class="parte">Documentos</div>
   <ol>
-    <li><a href="#boletines">28 · Boletines</a></li>
-    <li><a href="#constancias">29 · Constancias</a></li>
-    <li><a href="#papeles">30 · Los del ministerio</a></li>
-    <li><a href="#listas">31 · Listas en Excel</a></li>
-    <li><a href="#rubrica">32 · La rúbrica</a></li>
+    <li><a href="#boletines">35 · Boletines</a></li>
+    <li><a href="#constancias">36 · Constancias</a></li>
+    <li><a href="#papeles">37 · Los del ministerio</a></li>
+    <li><a href="#listas">38 · Listas en Excel</a></li>
+    <li><a href="#rubrica">39 · La rúbrica</a></li>
   </ol>
 
   <div class="parte">La familia</div>
   <ol>
-    <li><a href="#familia">33 · Portal del representante</a></li>
-    <li><a href="#portal-alumno">34 · Portal del alumno</a></li>
+    <li><a href="#familia">40 · Portal del representante</a></li>
+    <li><a href="#portal-alumno">41 · Portal del alumno</a></li>
   </ol>
 
   <div class="parte">Día a día</div>
   <ol>
-    <li><a href="#buscar">35 · Buscar</a></li>
-    <li><a href="#auditoria">36 · La auditoría</a></li>
-    <li><a href="#cuenta">37 · Su cuenta</a></li>
+    <li><a href="#buscar">42 · Buscar</a></li>
+    <li><a href="#auditoria">43 · La auditoría</a></li>
+    <li><a href="#cuenta">44 · Su cuenta</a></li>
   </ol>
 
   <div class="parte">Para cerrar</div>
@@ -505,23 +546,22 @@
 <header class="portada">
   <h1>Manual de SIGA</h1>
   <p class="entradilla">
-    Todo lo que hace el sistema, en orden y con pantallas: desde crear la cuenta
-    del colegio hasta imprimir el papel que la familia se lleva.
+    Aprenda a registrar el colegio, organizar la matrícula, <a href="#horarios">armar los horarios</a>,
+    evaluar a los alumnos y entregar los boletines a las familias.
   </p>
   <p style="font-size:14.5px;color:var(--tinta-3);max-width:62ch">
     Está escrito para leerse de arriba abajo la primera vez, y para buscar por
     el índice todas las demás. Cada apartado dice <strong>quién</strong> lo hace,
     <strong>para qué sirve</strong> y <strong>los pasos</strong>.
   </p>
-<p class="descarga"><a href="/manual.pdf">Descargar en PDF</a> <span>72 páginas, para imprimir o mandar por WhatsApp</span></p>
+<p class="descarga"><a href="/manual.pdf">Descargar en PDF</a> <span>Para imprimir o compartir</span></p>
 </header>
 
 <h2 id="que-es"><span class="numero">Antes de empezar</span>Qué es SIGA</h2>
 
 <p>
-  SIGA es el sistema donde el colegio lleva sus alumnos, sus notas y sus papeles.
-  Sustituye al Word, al cuaderno y a la carpeta de constancias: lo que el
-  profesor carga desde su teléfono el lunes, lo ve la mamá el lunes.
+  SIGA es una plataforma de gestión escolar. El colegio organiza en ella el año
+  académico y cada persona consulta la información que le corresponde según su función.
 </p>
 
 <figure>
@@ -533,10 +573,10 @@
 <table>
   <thead><tr><th>Quién entra</th><th>Qué hace</th></tr></thead>
   <tbody>
-    <tr><td><strong>La dirección</strong></td><td>Arma el colegio, carga la gente, emite los documentos.</td></tr>
-    <tr><td><strong>El profesor</strong></td><td>Pasa lista, planifica sus evaluaciones y carga sus notas.</td></tr>
-    <tr><td><strong>El representante</strong></td><td>Ve las notas y la asistencia de su representado.</td></tr>
-    <tr><td><strong>El alumno</strong></td><td>Ve las suyas, si el colegio le dio correo.</td></tr>
+    <tr><td><strong>La dirección</strong></td><td>Organiza las secciones, publica los horarios y emite documentos.</td></tr>
+    <tr><td><strong>El profesor</strong></td><td>Consulta su horario, pasa lista, planifica y califica.</td></tr>
+    <tr><td><strong>El representante</strong></td><td>Consulta el horario, las notas y la asistencia de cada hijo.</td></tr>
+    <tr><td><strong>El alumno</strong></td><td>Consulta su horario y sus resultados con su propia cuenta.</td></tr>
   </tbody>
 </table>
 </div>
@@ -828,7 +868,8 @@
 
 <p>
   Una sección es «1er Grado A»: un grado más una letra. Es donde el alumno se
-  inscribe y donde el profesor trabaja.
+  inscribe y donde el profesor trabaja. En la pestaña <a href="#horarios">Horario</a>
+  puede consultar la semana de esa sección y, si tiene permiso, armarla y publicarla.
 </p>
 
 <figure>
@@ -1230,11 +1271,217 @@
   </p>
 </div>
 
-<h2 id="profe-panel"><span class="numero">El profesor · 18</span>Su panel</h2>
+<section class="manual-horarios" aria-label="Horarios de clase">
+<h2 id="horarios"><span class="numero">Horarios de clase · 18</span>La semana de una sección</h2>
+<span class="quien quien--direccion">La consulta el personal administrativo</span>
+
+<p>
+  ¿Qué clase tiene primer año A después del receso? Entre en <strong>Académico ▸ Horarios</strong>
+  y elija el grado y la letra en <strong>Secciones</strong>. Si ya tiene abierta la
+  <a href="#secciones">sección</a>, toque la pestaña <strong>Horario</strong>.
+  Las dos opciones abren la misma semana.
+</p>
+
+<figure>
+<img loading="lazy" alt="En primer año A, el lunes después del receso hay Matemática con García. La clase ocupa dos horas académicas, de 10:20 a 11:40." src="/manual/capturas/horario_semana.jpg">
+<figcaption>En primer año A, el lunes después del receso hay Matemática con García. La clase ocupa dos horas académicas, de 10:20 a 11:40.</figcaption>
+</figure>
+
+<h3>Cómo leer la semana</h3>
+<p>
+  Busque el día en la parte superior y la hora a la izquierda. Cada casilla indica el área
+  y el apellido del profesor. Debajo de la semana puede revisar los nombres completos y
+  las horas asignadas a cada área. El punto lleno junto a la letra identifica una sección
+  publicada. El punto vacío indica un <a href="#horarios-publicar">borrador</a>.
+</p>
+<div class="truco">
+  <span class="truco-titulo">Antes de empezar</span>
+  <p>
+    Compruebe el año escolar en la barra superior. Los años finalizados solo se consultan.
+    Inicial no usa esta rejilla. Para armar y publicar, necesita una cuenta administrativa
+    con permiso para gestionar secciones.
+  </p>
+</div>
+
+<h2 id="horarios-horas"><span class="numero">Horarios de clase · 19</span>El timbre y la carga semanal</h2>
+<span class="quien quien--direccion">Quien administra las secciones</span>
+
+<p>
+  Abra la semana y toque <strong>Armar</strong>. Para cambiar a qué hora empieza una clase,
+  ajuste el timbre. Para cambiar cuántas horas se dicta un área, ajuste la carga semanal.
+</p>
+
+<h3>Cambiar la hora de entrada, de salida o del receso</h3>
+<p>
+  Toque el lápiz junto a la hora y corrija el inicio y el fin en la misma casilla.
+  Pulse <kbd>Enter</kbd> o salga de la casilla para guardar. Use <kbd>Escape</kbd>
+  para cancelar. Si dos horas se superponen, SIGA conserva el horario anterior.
+</p>
+
+<figure>
+<img loading="lazy" alt="La barra avisa cuántas secciones comparten el timbre. Al cambiar la quinta hora, el ajuste se aplica a todas las secciones de ese turno." src="/manual/capturas/horario_timbre.jpg">
+<figcaption>La barra avisa cuántas secciones comparten el timbre. Al cambiar la quinta hora, el ajuste se aplica a todas las secciones de ese turno.</figcaption>
+</figure>
+
+<h3>Ajustar las horas de un área</h3>
+<p>
+  En <strong>Por ubicar</strong>, elija el área y use <strong>−</strong> o <strong>+</strong>
+  junto al número de horas. El cambio afecta a <strong>todas las secciones del grado</strong>.
+  Si SIGA reconoce el área y el colegio aún no ha fijado su carga, propone la del plan oficial.
+</p>
+<p>
+  Si A ya tiene cuatro horas ubicadas, no podrá bajar a tres desde B sin quitar una en A.
+  Si la carga supera las horas de la semana, revise el total que indica el aviso.
+</p>
+
+<h2 id="horarios-armar"><span class="numero">Horarios de clase · 20</span>Ubicar y mover clases</h2>
+<span class="quien quien--direccion">Quien administra las secciones</span>
+
+<ol class="pasos">
+  <li>En <strong>Armar</strong>, busque el área en <strong>Por ubicar</strong>. «2 de 4» significa que ya ubicó dos horas y faltan otras dos.</li>
+  <li>Elija el área. Si dice «sin horas», ajuste la <a href="#horarios-horas">carga semanal</a>. Si dice «sin profesor», revise la asignación en <strong>Áreas y profesores</strong> de la sección. Sin docente asignado, SIGA no puede comprobar sus cruces.</li>
+  <li>Toque una casilla con <strong>+</strong> en el día y la hora que quiere usar. El mensaje confirma qué se guardó y cuántas horas lleva.</li>
+</ol>
+
+<figure>
+<img loading="lazy" alt="Al elegir Arte y Patrimonio, las casillas libres muestran el nombre del área. Las rayadas indican que el profesor está ocupado." src="/manual/capturas/horario_armar.jpg">
+<figcaption>Al elegir Arte y Patrimonio, las casillas libres muestran el nombre del área. Las rayadas indican que el profesor está ocupado.</figcaption>
+</figure>
+
+<h3>Una hora o un bloque de dos</h3>
+<p>
+  Active <strong>En bloques de 2 horas</strong> para ubicar dos horas seguidas sin cruzar
+  el receso. Con dos períodos de 40 minutos, el bloque dura 80 minutos. Si solo cabe una o falta una, guarda una.
+  Desactive la opción si quiere colocar las horas por separado.
+</p>
+<p>
+  Para mover una clase, toque su <strong>×</strong> y elija otro espacio. Si la casilla
+  reúne dos horas, se retiran ambas y vuelven a «Por ubicar».
+</p>
+
+<h2 id="horarios-cruces"><span class="numero">Horarios de clase · 21</span>Resolver un cruce de horario</h2>
+<span class="quien quien--direccion">Quien administra las secciones</span>
+
+<p>
+  Una sección no puede tener dos clases a la vez, ni un profesor puede estar en dos
+  secciones al mismo tiempo. SIGA compara las horas de inicio y fin. Toque el
+  <strong>?</strong> de una casilla rayada para saber qué clase ocupa al docente.
+</p>
+
+<div class="ejemplo-cruce">
+<figure>
+<img loading="lazy" alt="El miércoles a las 7:10, Moreno ya dicta Arte y Patrimonio en tercer año A. Esa hora no se puede usar en la sección que se está armando." src="/manual/capturas/horario_cruce.jpg">
+<figcaption>El miércoles a las 7:10, Moreno ya dicta Arte y Patrimonio en tercer año A. Esa hora no se puede usar en la sección que se está armando.</figcaption>
+</figure>
+
+<h3>Buscar otro espacio</h3>
+<p>
+  Mantenga el área seleccionada y busque un <strong>+</strong>. En el ejemplo, el martes
+  de 11:40 a. m. a 1:00 p. m. está libre. Al elegirlo se completan las cuatro horas de Arte y Patrimonio.
+</p>
+
+<figure>
+<img loading="lazy" alt="El aviso confirma «Van 4 de 4». SIGA selecciona el área que sigue pendiente para que pueda continuar." src="/manual/capturas/horario_ubicada.jpg">
+<figcaption>El aviso confirma «Van 4 de 4». SIGA selecciona el área que sigue pendiente para que pueda continuar.</figcaption>
+</figure>
+</div>
+
+<h2 id="horarios-consultar"><span class="numero">Horarios de clase · 22</span>Comparar horarios</h2>
+<span class="quien quien--direccion">El personal administrativo</span>
+
+<p>
+  Si un profesor falta, abra <strong>Académico ▸ Horarios ▸ Profesores</strong>,
+  elija <strong>Todos, un mismo día</strong> y marque el día. Busque la columna
+  de la hora que necesita cubrir. «Libre» indica que el docente no tiene clase
+  registrada en esa franja. Confirme su disponibilidad antes de contar con él.
+</p>
+
+<figure>
+<img loading="lazy" alt="La vista del jueves reúne a los docentes por filas. Toque un nombre para revisar su semana y el total de horas." src="/manual/capturas/horario_profesores.jpg">
+<figcaption>La vista del jueves reúne a los docentes por filas. Toque un nombre para revisar su semana y el total de horas.</figcaption>
+</figure>
+
+<h3>Qué buscar en cada pestaña</h3>
+<ul class="lista">
+  <li><strong>Secciones.</strong> Elija «Todas, un mismo día» para comparar los grupos hora por hora. Toque una sección para abrir su semana.</li>
+  <li><strong>Profesores.</strong> En «La semana de un profesor», elija el apellido para ver las áreas y secciones que atiende.</li>
+  <li><strong>Áreas.</strong> Seleccione una materia para ver quién la dicta, en cuáles secciones y a qué hora.</li>
+  <li><strong>Alumnos.</strong> Escriba el nombre, el apellido o la cédula y toque un resultado. También puede usar «Horario» en la ficha del alumno. Le corresponde la semana de su sección.</li>
+</ul>
+
+<h2 id="horarios-publicar"><span class="numero">Horarios de clase · 23</span>Publicar e imprimir</h2>
+<span class="quien quien--direccion">Quien administra las secciones</span>
+
+<p>
+  <strong>Listo</strong> cierra la edición. Las clases ya están guardadas, pero si la sección
+  sigue en <strong>Borrador</strong>, solo la administración puede verlas.
+</p>
+<ol class="pasos">
+  <li>Revise las horas pendientes y las áreas que todavía figuran sin profesor.</li>
+  <li>Toque <strong>Publicar</strong> y confirme la sección. Si faltan horas, SIGA le avisa. Si decide continuar, esas casillas quedarán vacías.</li>
+  <li>Compruebe que diga <strong>Publicado</strong>. Los profesores, los alumnos y sus representantes ya pueden consultar el horario. Los cambios posteriores se ven sin volver a publicar.</li>
+</ol>
+
+<h3>Imprimir la semana de una sección o de un profesor</h3>
+<p>
+  En la vista semanal, con clases ubicadas y fuera de «Armar», toque
+  <strong>Horario en PDF</strong>. El documento se abre en otra pestaña para imprimirlo
+  o guardarlo. Si cambia una clase después, descargue la hoja de nuevo.
+</p>
+
+<figure>
+<img loading="lazy" alt="La semana de primer año A en una hoja carta horizontal. Si la sección sigue en borrador, su PDF lleva esa marca. La hoja del profesor indica si incluye secciones pendientes de publicación." src="/manual/capturas/horario_pdf.jpg">
+<figcaption>La semana de primer año A en una hoja carta horizontal. Si la sección sigue en borrador, su PDF lleva esa marca. La hoja del profesor indica si incluye secciones pendientes de publicación.</figcaption>
+</figure>
+
+<h2 id="horarios-telefono"><span class="numero">Horarios de clase · 24</span>El horario en el teléfono</h2>
+<span class="quien quien--profesor">Profesores</span>
+<span class="quien quien--familia">Representantes y alumnos</span>
+
+<p>
+  El colegio publica el horario por sección. En el teléfono, toque el día que quiera
+  consultar. El fin de semana se muestra el lunes.
+</p>
+
+<div class="horarios-moviles">
+<figure>
+<img loading="lazy" alt="Ahora y Después. El profesor puede abrir la sección que atiende y ver dónde le toca la clase siguiente." src="/manual/capturas/horario_ahora.jpg">
+<figcaption><strong>Ahora y Después.</strong> El profesor puede abrir la sección que atiende y ver dónde le toca la clase siguiente.</figcaption>
+</figure>
+
+<figure>
+<img loading="lazy" alt="Mi semana. El docente elige el día y revisa sus clases publicadas, los recesos y las horas libres." src="/manual/capturas/horario_docente.jpg">
+<figcaption><strong>Mi semana.</strong> El docente elige el día y revisa sus clases publicadas, los recesos y las horas libres.</figcaption>
+</figure>
+
+<figure>
+<img loading="lazy" alt="Horario. El representante o el alumno ve el área, el profesor y las horas de cada clase de su sección." src="/manual/capturas/horario_familia.jpg">
+<figcaption><strong>Horario.</strong> El representante o el alumno ve el área, el profesor y las horas de cada clase de su sección.</figcaption>
+</figure>
+</div>
+
+<h3>Dónde encontrarlo</h3>
+<ul class="lista">
+  <li><a href="#profe-panel">Profesor.</a> Revise «Hoy» y «Mi semana» en su panel. Para ver todas las clases de un grupo, entre en la sección y abra «Horario».</li>
+  <li><a href="#familia">Representante.</a> Si tiene varios hijos, elija uno en «Mis representados» y busque «Horario» en su ficha. Para consultar otro horario, cambie de hijo.</li>
+  <li><a href="#portal-alumno">Alumno.</a> Entre en su panel estudiantil y busque «Horario». Allí verá la semana de su sección.</li>
+</ul>
+<div class="ojo">
+  <span class="ojo-titulo">Si el horario no aparece</span>
+  <p>
+    Confirme la sección con secretaría. Si el colegio ya ubicó clases y aún no publicó
+    el horario, la familia verá un aviso. Si todavía no hay clases ni publicación, el
+    apartado no aparece.
+  </p>
+</div>
+</section>
+
+<h2 id="profe-panel"><span class="numero">El profesor · 25</span>Su panel</h2>
 <span class="quien quien--profesor">Lo hace el profesor</span>
 
 <p>
-  El profesor entra y ve <strong>solo lo suyo</strong>, en un árbol de dos ramas.
+  Si tiene clases publicadas, el profesor puede revisar <a href="#horarios-telefono">«Ahora»,
+  «Después» y «Mi semana»</a> en su panel. El menú agrupa sus secciones en dos ramas.
 </p>
 
 <figure>
@@ -1255,12 +1502,12 @@
 <p>
   Dentro de una sección, las pestañas son <strong>Calificar, Plan de
   Evaluación y Alumnos</strong>, y el profesor guía tiene además Asistencia e
-  Informes. Ninguna lo saca de la sección: es su espacio de trabajo. La
+  Informes. En los niveles con horario, la pestaña «Horario» muestra la semana publicada. La
   dirección ve una más, «Áreas y profesores»: quién dicta cada área y cuál
   todavía no tiene a nadie.
 </p>
 
-<h2 id="asistencia"><span class="numero">El profesor · 19</span>Asistencia</h2>
+<h2 id="asistencia"><span class="numero">El profesor · 26</span>Asistencia</h2>
 <span class="quien quien--profesor">La toma el profesor guía</span>
 
 <figure>
@@ -1288,7 +1535,7 @@
 <figcaption>El reporte: quién falta más, por sección y por lapso.</figcaption>
 </figure>
 
-<h2 id="planificar"><span class="numero">El profesor · 20</span>Planificar</h2>
+<h2 id="planificar"><span class="numero">El profesor · 27</span>Planificar</h2>
 <span class="quien quien--profesor">Lo hace el profesor</span>
 
 <p>
@@ -1359,7 +1606,7 @@
   </p>
 </div>
 
-<h2 id="competencias"><span class="numero">El profesor · 21</span>Competencias e indicadores</h2>
+<h2 id="competencias"><span class="numero">El profesor · 28</span>Competencias e indicadores</h2>
 <span class="quien quien--profesor">Lo hace el profesor</span>
 
 <p>
@@ -1461,7 +1708,7 @@
   </p>
 </div>
 
-<h2 id="libreta"><span class="numero">El profesor · 22</span>La libreta</h2>
+<h2 id="libreta"><span class="numero">El profesor · 29</span>La libreta</h2>
 <span class="quien quien--profesor">Lo hace el profesor</span>
 
 <p>
@@ -1494,7 +1741,7 @@
   </p>
 </div>
 
-<h2 id="planilla"><span class="numero">El profesor · 23</span>Cargar notas</h2>
+<h2 id="planilla"><span class="numero">El profesor · 30</span>Cargar notas</h2>
 <span class="quien quien--profesor">Lo hace el profesor</span>
 
 <p>
@@ -1544,7 +1791,7 @@
 </div>
 
 
-<h2 id="inicial"><span class="numero">El profesor · 24</span>Educación Inicial</h2>
+<h2 id="inicial"><span class="numero">El profesor · 31</span>Educación Inicial</h2>
 <span class="quien quien--profesor">Lo hace la maestra</span>
 
 <p>
@@ -1590,7 +1837,7 @@
   </p>
 </div>
 
-<h2 id="informes"><span class="numero">El profesor · 25</span>Informes descriptivos</h2>
+<h2 id="informes"><span class="numero">El profesor · 32</span>Informes descriptivos</h2>
 <span class="quien quien--profesor">Lo hace el profesor guía</span>
 
 <p>
@@ -1618,7 +1865,7 @@
   </p>
 </div>
 
-<h2 id="ficha-profe"><span class="numero">El profesor · 26</span>La ficha del alumno</h2>
+<h2 id="ficha-profe"><span class="numero">El profesor · 33</span>La ficha del alumno</h2>
 <span class="quien quien--profesor">La ve el profesor</span>
 
 <p>
@@ -1650,7 +1897,7 @@
   </p>
 </div>
 
-<h2 id="quien-no-cargo"><span class="numero">El profesor · 27</span>Quién no cargó</h2>
+<h2 id="quien-no-cargo"><span class="numero">El profesor · 34</span>Quién no cargó</h2>
 <span class="quien quien--direccion">Lo mira la dirección</span>
 
 <p>
@@ -1680,7 +1927,7 @@
   </p>
 </div>
 
-<h2 id="boletines"><span class="numero">Documentos · 28</span>Boletines</h2>
+<h2 id="boletines"><span class="numero">Documentos · 35</span>Boletines</h2>
 <span class="quien quien--direccion">Lo hace la dirección</span>
 
 <p>
@@ -1724,7 +1971,7 @@
   </p>
 </div>
 
-<h2 id="constancias"><span class="numero">Documentos · 29</span>Constancias</h2>
+<h2 id="constancias"><span class="numero">Documentos · 36</span>Constancias</h2>
 <span class="quien quien--direccion">Lo hace la dirección</span>
 
 <p>
@@ -1757,7 +2004,7 @@
   </p>
 </div>
 
-<h2 id="papeles"><span class="numero">Documentos · 30</span>Los del ministerio</h2>
+<h2 id="papeles"><span class="numero">Documentos · 37</span>Los del ministerio</h2>
 <span class="quien quien--direccion">Lo hace la dirección</span>
 
 <p>
@@ -1805,7 +2052,7 @@
   </p>
 </div>
 
-<h2 id="listas"><span class="numero">Documentos · 31</span>Listas en Excel</h2>
+<h2 id="listas"><span class="numero">Documentos · 38</span>Listas en Excel</h2>
 <span class="quien quien--direccion">Lo hace la dirección</span>
 
 <p>
@@ -1839,7 +2086,7 @@
   </p>
 </div>
 
-<h2 id="rubrica"><span class="numero">Documentos · 32</span>La rúbrica</h2>
+<h2 id="rubrica"><span class="numero">Documentos · 39</span>La rúbrica</h2>
 <span class="quien quien--direccion">Lo hace la dirección</span>
 
 <p>
@@ -1883,7 +2130,7 @@
   </p>
 </div>
 
-<h2 id="familia"><span class="numero">La familia · 33</span>Portal del representante</h2>
+<h2 id="familia"><span class="numero">La familia · 40</span>Portal del representante</h2>
 <span class="quien quien--familia">Lo usa la familia</span>
 
 <p>
@@ -1897,17 +2144,16 @@
 </figure>
 
 <ol class="pasos">
-  <li>Entra con su correo y la clave que activó con el código.</li>
-  <li>Toca al hijo del que quiere ver las notas.</li>
-  <li>Ve el lapso, las materias y el detalle de cada evaluación.</li>
+  <li>Entre con su correo y contraseña.</li>
+  <li>Elija al hijo y consulte el <a href="#horarios-telefono">horario publicado de su sección</a>.</li>
+  <li>Revise el lapso, las materias y el detalle de cada evaluación.</li>
 </ol>
 
 <div class="ojo">
-  <span class="ojo-titulo">Ve las notas, no el boletín</span>
+  <span class="ojo-titulo">Notas del lapso y boletín publicado</span>
   <p>
-    Lo que aparece es el estado al día de hoy. El <strong>boletín</strong> es el
-    papel que emite el colegio, con su firma y su código — y solo existe cuando
-    el colegio lo emite.
+    Las notas reflejan las evaluaciones que ya se calificaron. Cuando el colegio publica
+    el <strong>boletín</strong>, la familia puede consultarlo en el apartado «Boletines».
   </p>
 </div>
 
@@ -1919,13 +2165,12 @@
   </p>
 </div>
 
-<h2 id="portal-alumno"><span class="numero">La familia · 34</span>Portal del alumno</h2>
+<h2 id="portal-alumno"><span class="numero">La familia · 41</span>Portal del alumno</h2>
 <span class="quien quien--familia">Lo usa el alumno</span>
 
 <p>
-  Un muchacho de bachillerato con correo puede entrar y ver lo suyo. Es un
-  <strong>extra</strong>, no el camino principal: un niño de ocho años no tiene
-  correo, y quien consulta sus notas es su mamá.
+  Con su propia cuenta, el alumno puede revisar las notas del lapso y consultar
+  el <a href="#horarios-telefono">horario de su sección</a> una vez publicado.
 </p>
 
 <figure>
@@ -1947,7 +2192,7 @@
   </p>
 </div>
 
-<h2 id="buscar"><span class="numero">Día a día · 35</span>Buscar</h2>
+<h2 id="buscar"><span class="numero">Día a día · 42</span>Buscar</h2>
 <span class="quien quien--direccion">Lo usa todo el colegio</span>
 
 <p>
@@ -1980,7 +2225,7 @@
   </p>
 </div>
 
-<h2 id="auditoria"><span class="numero">Día a día · 36</span>La auditoría</h2>
+<h2 id="auditoria"><span class="numero">Día a día · 43</span>La auditoría</h2>
 <span class="quien quien--direccion">La mira la dirección</span>
 
 <p>
@@ -2013,7 +2258,7 @@
   </p>
 </div>
 
-<h2 id="cuenta"><span class="numero">Día a día · 37</span>Su cuenta</h2>
+<h2 id="cuenta"><span class="numero">Día a día · 44</span>Su cuenta</h2>
 <span class="quien quien--direccion">Lo hace cada quien</span>
 
 <p>
@@ -2043,6 +2288,7 @@
   <tbody>
     <tr><td>El panel dice «0 alumnos»</td><td>Está parado en el año que aún no empieza. Cambie el año arriba.</td></tr>
     <tr><td>Faltan grados en un desplegable</td><td>Hay un nivel elegido arriba. Ponga «Todos».</td></tr>
+    <tr><td>La familia no ve las clases que ya se ubicaron</td><td>Revise si el horario de su sección sigue en borrador. <a href="#horarios-publicar">«Listo» y «Publicar»</a> son acciones distintas.</td></tr>
     <tr><td>Un alumno sale sin nota</td><td>Sin nota no es cero: falta cargarla.</td></tr>
     <tr><td>Al guardar notas o asistencia dice que «se activan con la suscripción»</td><td>El colegio todavía no tiene la suscripción activa. Cargar es gratis; lo demás se activa al validarse el pago, en <em>Finanzas ▸ Suscripción</em>.</td></tr>
     <tr><td>Los promedios quedaron viejos</td><td>El recálculo va en cola; si tarda, el colegio nos escribe.</td></tr>

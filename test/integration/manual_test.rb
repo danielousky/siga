@@ -20,7 +20,7 @@ class ManualTest < ActionDispatch::IntegrationTest
     assert_equal "application/pdf", response.media_type
     assert_match(/\Ainline/, response.headers["Content-Disposition"].to_s,
                  "en el teléfono un adjunto se baja a una carpeta que nadie encuentra")
-    assert response.body.bytesize > 1_000_000, "un PDF de 72 páginas con capturas no pesa menos"
+    assert response.body.bytesize > 1_000_000, "un manual completo con capturas no pesa menos"
   end
 
   # ⚠️ Lo que justifica que no viva en `public/`: ahí el caché es de UN AÑO y el
@@ -47,6 +47,22 @@ class ManualTest < ActionDispatch::IntegrationTest
     assert_no_match(/src="data:image/, response.body)
     assert_select "img[src^=?]", "/manual/capturas/", minimum: 40
     assert_select "img[loading=lazy]", minimum: 40
+  end
+
+  test "el índice lleva a los horarios y cada captura se puede servir" do
+    get manual_path
+
+    assert_select "nav.indice a[href='#horarios']", count: 1
+    titulos = assert_select "section.manual-horarios h2[id]", minimum: 1
+    titulos.each do |titulo|
+      assert_select "nav.indice a[href=?]", "##{titulo['id']}", count: 1
+    end
+    assert_select "section.manual-horarios img[loading=lazy]", minimum: 1 do |imagenes|
+      imagenes.each do |imagen|
+        assert_predicate imagen["alt"], :present?
+        assert File.file?(Rails.public_path.join(imagen["src"].delete_prefix("/"))), imagen["src"]
+      end
+    end
   end
 
   test "el manual se anuncia en el sitemap y se enlaza desde la portada" do
